@@ -5,7 +5,7 @@
 		<Nullable>enable</Nullable>
 		<OutputType>Exe</OutputType>
 		<RootNamespace>TBC.OpenBanking.Jws.Tests</RootNamespace>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 		<UseMicrosoftTestingPlatformRunner>true</UseMicrosoftTestingPlatformRunner>
 		<NoWarn>$(NoWarn);IDE0017;IDE0300;IDE0301;IDE0305</NoWarn>
 	</PropertyGroup>
@@ -19,7 +19,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="xunit.v3.mtp-v2" Version="3.2.2" />
+		<PackageReference Include="xunit.v3.mtp-v2" Version="4.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -216,7 +216,7 @@ public sealed class X509CertificateLocator : IDisposable
             var certs = store.Certificates;  // Getting this property creates a new copy of the entire collection
             try
             {
-                string thumbprint = WebUtility.UrlDecode(_uri!.Segments[3].Trim(TrimSlashes).Trim());
+                string thumbprint = WebUtility.UrlDecode(_uri.Segments[3].Trim(TrimSlashes).Trim());
 
                 var found = certs.Find(X509FindType.FindByThumbprint, thumbprint, validOnly: false);
                 try

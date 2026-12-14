@@ -283,22 +283,6 @@ internal ref struct ValueStringBuilder
         _pos += count;
     }
 
-    public unsafe void Append(char* value, int length)
-    {
-        int pos = _pos;
-        if (pos > _chars.Length - length)
-        {
-            Grow(length);
-        }
-
-        Span<char> dst = _chars.Slice(_pos, length);
-        for (int i = 0; i < dst.Length; i++)
-        {
-            dst[i] = *value++;
-        }
-        _pos += length;
-    }
-
     public void Append(scoped ReadOnlySpan<char> value)
     {
         int pos = _pos;

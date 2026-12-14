@@ -42,8 +42,12 @@ public class ProtectedHeader
         [JsonPropertyName("pars")]
         public List<string> Parameters { get; set; } = [];
 
+#pragma warning disable S5332
+
         [JsonPropertyName("mId")]
         public string IdentificationMechanism { get; set; } = "http://uri.etsi.org/19182/HttpHeaders";
+
+#pragma warning restore S5332
 
         [SuppressMessage("Globalization", "CA1308:Normalize strings to uppercase", Justification = "Intentional")]
         public void AddParameter(string value)
