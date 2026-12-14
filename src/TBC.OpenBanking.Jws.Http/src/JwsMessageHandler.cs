@@ -160,12 +160,12 @@ public sealed class JwsMessageHandler : DelegatingHandler
             // This is ugly, but there's no better way (so far):
 
 #if NET
-            httpData.Body = await request.Content!.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+            httpData.Body = await request.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
 #else
-            httpData.Body = await request.Content!.ReadAsByteArrayAsync().ConfigureAwait(false);
+            httpData.Body = await request.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
 #endif
 
-            httpData.AppendHeaders(request.Content!.Headers, acceptMultivalue: true);
+            httpData.AppendHeaders(request.Content.Headers, acceptMultivalue: true);
         }
 
         if (this.reqSign!.CreateSignature(httpData))
@@ -205,14 +205,14 @@ public sealed class JwsMessageHandler : DelegatingHandler
 
             if (response.Content is not null)
             {
-                httpData.AppendHeaders(response.Content!.Headers, acceptMultivalue: true);
+                httpData.AppendHeaders(response.Content.Headers, acceptMultivalue: true);
 
                 // This is ugly, but there's no better way (so far):
 
 #if NET
-                httpData.Body = await response.Content!.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+                httpData.Body = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
 #else
-                httpData.Body = await response.Content!.ReadAsByteArrayAsync().ConfigureAwait(false);
+                httpData.Body = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
 #endif
             }
 
@@ -230,7 +230,7 @@ public sealed class JwsMessageHandler : DelegatingHandler
         X509Certificate2 cert)
     {
         // Thumbprint is unique, it's a SHA1 hash
-        if (cache!.TryGetValue<X509Certificate2Collection>(cert!.Thumbprint, out var collection))
+        if (cache.TryGetValue<X509Certificate2Collection>(cert.Thumbprint, out var collection))
         {
             return collection!;
         }

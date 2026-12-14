@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+        <TargetFrameworks>netstandard2.0;net10.0;net11.0</TargetFrameworks>
         <ImplicitUsings>enable</ImplicitUsings>
         <IsPackable>true</IsPackable>
         <PackageId>TBC.OpenBanking.Jws.Http</PackageId>
@@ -12,10 +12,7 @@
         <Authors>george.chakhidze</Authors>
         <IncludeSymbols>true</IncludeSymbols>
         <IncludeContentInPack>true</IncludeContentInPack>
-        <RepositoryUrl>https://github.com/TBCBank/TBC.OpenBanking.Jws</RepositoryUrl>
-        <PublishRepositoryUrl>true</PublishRepositoryUrl>
         <EnablePackageValidation>true</EnablePackageValidation>
-        <EnableNETAnalyzers>true</EnableNETAnalyzers>
         <AnalysisLevel>latest-all</AnalysisLevel>
         <NoWarn>$(NoWarn);CA1510;IDE0079;MA0026;MA0051</NoWarn>
     </PropertyGroup>
@@ -27,17 +24,8 @@
         <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
     </PropertyGroup>
 
-    <PropertyGroup Condition=" $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net8.0')) ">
+    <PropertyGroup Condition=" $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net10.0')) ">
         <IsAotCompatible>true</IsAotCompatible>
-    </PropertyGroup>
-
-    <PropertyGroup Condition=" '$(TF_BUILD)' == 'True' or '$(GITHUB_ACTIONS)' == 'true' ">
-        <Deterministic>true</Deterministic>
-        <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
-        <DisableImplicitAspNetCoreAnalyzers>true</DisableImplicitAspNetCoreAnalyzers>
-        <DisableImplicitComponentsAnalyzers>true</DisableImplicitComponentsAnalyzers>
-        <EnableNETAnalyzers>false</EnableNETAnalyzers>
-        <RunAnalyzers>false</RunAnalyzers>
     </PropertyGroup>
 
     <ItemGroup>
@@ -46,11 +34,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Meziantou.Analyzer" Version="2.*">
-            <PrivateAssets>all</PrivateAssets>
-            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-        </PackageReference>
-        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="5.*">
+        <PackageReference Include="Meziantou.Analyzer" Version="3.*">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -61,7 +45,7 @@
     </ItemGroup>
 
     <ItemGroup Condition=" '$(Configuration)' == 'Release' ">
-        <PackageReference Include="MinVer" Version="7.*">
+        <PackageReference Include="MinVer" Version="8.*">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
@@ -72,19 +56,14 @@
         <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.*" />
     </ItemGroup>
 
-    <ItemGroup Condition=" '$(TargetFramework)' == 'net8.0' ">
-        <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="8.0.*" />
-        <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.*" />
-    </ItemGroup>
-
-    <ItemGroup Condition=" '$(TargetFramework)' == 'net9.0' ">
-        <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="9.0.*" />
-        <PackageReference Include="Microsoft.Extensions.Options" Version="9.0.*" />
-    </ItemGroup>
-
     <ItemGroup Condition=" '$(TargetFramework)' == 'net10.0' ">
         <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.*" />
         <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.*" />
+    </ItemGroup>
+
+    <ItemGroup Condition=" '$(TargetFramework)' == 'net11.0' ">
+        <PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="11.0.*" />
+        <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.*" />
     </ItemGroup>
 
     <ItemGroup>
